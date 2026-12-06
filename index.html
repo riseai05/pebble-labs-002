@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PebbleX</title>
+<meta name="description" content="Glasses that tell you when your focus is slipping. An idea-stage project with browser experiments and no hardware yet.">
+<meta property="og:title" content="PebbleX">
+<meta property="og:description" content="Glasses that tell you when your focus is slipping. An idea-stage project with browser experiments and no hardware yet.">
+<meta property="og:image" content="https://pebblex.vercel.app/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 5l14 2 6 12-8 9-14-3-4-11z' fill='%231a191d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav"><nav class="wrap" aria-label="Main"><a class="brand" href="index.html">PebbleX</a>
+<ul><li class="opt"><a href="index.html#how">How it works</a></li><li class="opt"><a href="index.html#design">Design</a></li><li><a href="research.html">Research</a></li><li><a href="index.html#labs">Pebble Labs</a></li></ul></nav></header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Glasses that tell you when your focus is slipping.</h1>
+    <p class="lead">PebbleX is designed to notice early signs of fatigue and tell you what to do next, in one short line only you hear.</p>
+    <div class="actions"><a class="btn" href="#how">See how it works</a><a class="btn ghost" href="https://pebble-labs-002.vercel.app/" target="_blank" rel="noopener">Try the experiment</a></div>
+  </div>
+  <div class="stage"><img src="assets/glasses.webp" width="1408" height="768" alt="Concept render of PebbleX: glossy black frames with clear lenses and four charging contacts at the nose bridge"></div>
+  <p class="status">Concept render. PebbleX is at idea stage and no hardware has been built yet.</p>
+</section>
+
+<section class="dark pad" id="how">
+  <div class="wrap">
+    <div class="head"><h2>It speaks rarely. That is the point.</h2>
+    <p class="lead">One odd blink means nothing. The design waits until at least two signals drift from your own normal for several minutes. Try it.</p></div>
+    <div class="demo">
+      <fieldset class="signals"><legend>What the glasses are designed to notice</legend>
+        <button type="button" class="sig" aria-pressed="false" data-say="your blinks are getting longer"><span>Blinks are getting longer</span><i aria-hidden="true"></i></button>
+        <button type="button" class="sig" aria-pressed="false" data-say="your blinks are incomplete"><span>Blinks are not closing fully</span><i aria-hidden="true"></i></button>
+        <button type="button" class="sig" aria-pressed="false" data-say="your eyes are drifting"><span>Gaze is drifting</span><i aria-hidden="true"></i></button>
+        <button type="button" class="sig" aria-pressed="false" data-say="your pupil size is shifting"><span>Pupil size is shifting</span><i aria-hidden="true"></i></button>
+        <button type="button" class="sig" aria-pressed="false" data-say="your head is tipping forward"><span>Head is tipping forward</span><i aria-hidden="true"></i></button>
+        <button type="button" class="sig" aria-pressed="false" data-say="you have gone unusually still"><span>You have gone unusually still</span><i aria-hidden="true"></i></button>
+        <button type="button" class="sig" aria-pressed="false" data-say="your brow is tense"><span>Brow is tense (optional, untested)</span><i aria-hidden="true"></i></button>
+      </fieldset>
+      <div class="out" id="out" aria-live="polite"><p class="say" id="say">Staying quiet.</p><p id="why">Turn on a signal to see what happens.</p><button type="button" class="btn" id="hear" hidden>Hear it</button></div>
+    </div>
+    <p class="fine muted">An illustration of the planned logic, not live sensing. The plan uses an infrared eye sensor, a motion sensor, a light sensor that corrects for brightness, and an optional brow sensor. Nudges are capped at three an hour.</p>
+  </div>
+</section>
+
+<section class="pad" id="design">
+  <div class="wrap">
+    <div class="head"><h2>Eyewear first. Technology second.</h2>
+    <p class="lead">A frame you would pick even if it did nothing else. Choose a detail to look closer.</p></div>
+    <div class="viewer"><img id="zoom" src="assets/glasses.webp" width="1408" height="768" alt="PebbleX concept render, zoomable"></div>
+    <div class="parts" role="group" aria-label="Frame details">
+      <button type="button" aria-pressed="true" data-o="50% 50%" data-z="1" data-note="Soft-square, high-gloss frame with clear lenses. No camera and no display.">Whole frame</button>
+      <button type="button" aria-pressed="false" data-o="26% 49%" data-z="2.4" data-note="Four magnetic contacts at the nose bridge, so there is no port to plug into.">Charging contacts</button>
+      <button type="button" aria-pressed="false" data-o="32% 55%" data-z="2.4" data-note="A low-power eye sensor sits in the lower inner rim, in the frame rather than the lens.">Eye sensor</button>
+      <button type="button" aria-pressed="false" data-o="52% 32%" data-z="2.2" data-note="A brushed-silver hinge block joins the front to a slim temple.">Hinge</button>
+      <button type="button" aria-pressed="false" data-o="87% 59%" data-z="2.2" data-note="The tapered ear tip is planned to carry private audio.">Ear tip</button>
+    </div>
+    <p class="note" id="note" aria-live="polite">Soft-square, high-gloss frame with clear lenses. No camera and no display.</p>
+    <div class="specs">
+      <div><h3>No camera</h3><p>Nothing on the frame is meant to see the people around you.</p></div>
+      <div><h3>On-device by default</h3><p>Raw signals are designed to stay on the device.</p></div>
+      <div><h3>45 to 65 grams</h3><p>Our weight target. It has not been measured on hardware.</p></div>
+      <div><h3>Your prescription</h3><p>Sensors live in the frame, so the design can take clear or prescription lenses.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="origin pad">
+  <div class="wrap">
+    <img src="assets/stone.webp" width="928" height="1152" loading="lazy" alt="A dark stone carved with the characters 小石, meaning small stone">
+    <div><h2>Small as a pebble.</h2>
+    <p class="lead"><span lang="zh">小石</span> means small stone. It is the idea behind the name: something quiet you carry all day and barely notice until you need it.</p></div>
+  </div>
+</section>
+
+<section class="pad" id="labs">
+  <div class="wrap">
+    <div class="head"><h2>Testing before building.</h2>
+    <p class="lead">Pebble Labs is our research arm. We try the ideas with an ordinary webcam before spending money on hardware.</p></div>
+    <div class="split">
+      <div class="panel"><h3>Focus Session, experiment 002</h3><p>About ten minutes of reading or your own work, while your browser tracks blinks, gaze and posture. For adults 18 and over. Video stays in your browser. Numeric results and your answers are saved.</p><a class="btn" href="https://pebble-labs-002.vercel.app/" target="_blank" rel="noopener">Start a session</a></div>
+      <div class="panel"><h3>Where we are</h3><p>Built: browser experiments and a written hardware specification.</p><p>Not yet built: a sensor test rig or a prototype.</p><p>Not yet known: how accurately this can detect fading focus. We will not claim a number until we have measured one.</p><p class="btnless"><a href="research.html">Read the research behind the idea</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="close pad" id="contact">
+  <div class="wrap">
+    <h2>Help build the first pair.</h2>
+    <p class="lead">I'm Zain, the solo founder. I'm looking for a hardware or signal-processing cofounder, advisors and early testers.</p>
+    <div class="actions"><a class="btn" href="https://www.linkedin.com/in/shahzain032" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn ghost" href="https://x.com/ShahZain1765977" target="_blank" rel="noopener">Follow on X</a><a class="btn ghost" href="https://github.com/riseai05" target="_blank" rel="noopener">GitHub</a></div>
+    <p class="fine">Or email shahzaintalib01@gmail.com</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>PebbleX, 2026. Built in Karachi.</span><span>Idea stage. Images are concept renders. Not a medical device.</span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
